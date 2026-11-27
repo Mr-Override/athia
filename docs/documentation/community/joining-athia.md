@@ -33,9 +33,10 @@ You don't need to be a systems programmer to contribute. Here are some ways to h
 
 ### 3. Join the Conversation
 
-- **Issues** — Open issues for bug reports, feature requests, and questions
+- **GitHub Discussions** — Use **Questions & Help** for questions (answers are enabled), **Ideas & Proposals** to suggest changes, **Architecture & Design** for technical decisions, or **Development & Contributions** to discuss implementation and collaboration in the [project discussions](https://github.com/Mr-Override/athia/discussions). **Community Polls** are available for sharing opinions on priorities and design directions.
+- **Issues** — Report bugs and track actionable feature requests in the [issue tracker](https://github.com/Mr-Override/athia/issues)
 - **Pull requests** — Submit pull requests for code and documentation changes
-- **Architecture discussions** — Participate in ADR discussions in [docs/documentation/decisions/](../decisions/)
+- **Architecture Decision Records** — Review proposed decisions in [docs/documentation/decisions/](../decisions/) and discuss them in the **Architecture & Design** category
 
 ### 4. Make Your First Contribution
 

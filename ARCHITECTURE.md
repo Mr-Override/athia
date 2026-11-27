@@ -173,10 +173,10 @@ Each stage is independently verifiable and recoverable. If a service fails to st
 
 ## Rust-First Design
 
-Athia is written primarily in Rust. The choice of Rust is fundamental to the architecture:
+Athia is planned to be written primarily in Rust. Rust provides strong memory-safety guarantees for safe code, but those guarantees do not establish that an entire system is free of memory-safety defects; `unsafe` code, foreign-function interfaces (FFI), and component-boundary assumptions require additional care.
 
-- **Memory safety** — No buffer overflows, use-after-free, or data races at the language level.
-- **Concurrency safety** — The borrow checker ensures thread-safe concurrent code.
+- **Memory safety** — Safe Rust prevents many common memory-safety errors; unsafe operations and FFI require careful review.
+- **Concurrency safety** — Safe Rust's type system prevents data races when its guarantees are upheld; unsafe code and FFI require additional care.
 - **Zero-cost abstractions** — High-level abstractions without runtime overhead.
 - **No garbage collector** — Deterministic resource management suitable for systems programming.
 - **Strong type system** — Compile-time verification of invariants and protocols.

@@ -50,14 +50,14 @@ Architecture discussions are critical to ensuring Athia is well-designed. You ca
 - Discussing trade-offs and alternatives
 - Providing feedback on design documents
 
-All architecture discussions are public and documented. See [GOVERNANCE.md](GOVERNANCE.md) for how decisions are made.
+Join [GitHub Discussions](https://github.com/Mr-Override/athia/discussions) in **Architecture & Design** for technical decisions and trade-offs, **Ideas & Proposals** for new features or design suggestions, or **Development & Contributions** to discuss implementation and collaboration. Use **Community Polls** when seeking community input on priorities or directions. Record accepted architectural decisions in an ADR. See [GOVERNANCE.md](GOVERNANCE.md) for the proposed decision-making process.
 
 ## Issue Reporting
 
 If you find a problem with the documentation, website, or any aspect of the project:
 
 1. Check existing issues to see if the problem has already been reported
-2. Create a new issue with a clear description
+2. Create a new [repository issue](https://github.com/Mr-Override/athia/issues) with a clear description
 3. Include steps to reproduce, if applicable
 4. Suggest a solution, if you have one
 
@@ -87,10 +87,10 @@ When Rust code is contributed, it should follow these guidelines:
 
 - **Follow Rust idioms** — Use idiomatic Rust patterns and conventions
 - **Write safe code** — Prefer safe Rust; use `unsafe` only when necessary and well-documented
-- **Document public APIs** — Include KDoc comments for public functions, types, and modules
+- **Document public APIs** — Include rustdoc comments for public functions, types, and modules
 - **Handle errors properly** — Use `Result` and `Option` appropriately; avoid panics in library code
 - **Write tests** — Include unit tests for new functionality
-- **Format code** — Use `rustfmt` with project configuration
+- **Format code** — Use `rustfmt`; project-specific formatting configuration has not been added yet
 - **Clippy clean** — Address all Clippy warnings
 
 See [docs/documentation/development/rust-guidelines.md](docs/documentation/development/rust-guidelines.md) for detailed Rust guidelines.

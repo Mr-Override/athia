@@ -69,12 +69,12 @@ If consensus cannot be reached after good-faith effort, the decision escalates t
 
 Community discussions take place in public channels:
 
-- **Issues:** Technical discussions, bug reports, and feature requests
+- **[GitHub Discussions](https://github.com/Mr-Override/athia/discussions):** The public forum, organized into **Community Participation** (Ideas & Proposals, Community Polls, Showcase & Community Projects), **Project & Community** (Announcements, General Discussion, Questions & Help), and **Technical Development** (Architecture & Design, Development & Contributions)
+- **[Issues](https://github.com/Mr-Override/athia/issues):** Bug reports, feature requests, and actionable project tasks
 - **Pull requests:** Code and documentation review
 - **Architecture Decision Records:** Architectural discussions and decisions
-- **[TO BE CONFIGURED]:** Real-time discussion channel (e.g., forum, chat)
 
-All discussions are archived and searchable.
+Use **Questions & Help** for questions (answers are enabled), **Architecture & Design** for technical architecture, and **Development & Contributions** for implementation and collaboration. **Announcements** is for official project updates. No separate real-time chat channel is currently listed. These channels do not change the proposed status of this governance model.
 
 ## Review Requirements
 

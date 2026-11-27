@@ -21,21 +21,29 @@ The best place to start is the project documentation:
   - **[docs/documentation/decisions/](docs/documentation/decisions/)** — Architecture Decision Records
   - **[docs/documentation/community/](docs/documentation/community/)** — Community resources
 
-### Issues
+### Issues and Discussions
 
-For bug reports, feature requests, and questions about the documentation or architecture:
+Use the issue tracker for bug reports and concrete feature requests:
 
-- **[Repository issues]** — `[TO BE CONFIGURED]`
+- **[Repository issues](https://github.com/Mr-Override/athia/issues)**
 
-The issue tracker URL has not yet been configured. When the repository is hosted, this link will be updated.
+Use [GitHub Discussions](https://github.com/Mr-Override/athia/discussions) for community conversation. The categories are grouped as follows:
+
+- **Community Participation**
+  - **Ideas & Proposals** — New features, improvements, design proposals, and suggestions for Athia's future.
+  - **Community Polls** — Community opinions on design decisions, priorities, and potential directions.
+  - **Showcase & Community Projects** — Mockups, prototypes, experiments, community-created tools, and other Athia-related projects.
+- **Project & Community**
+  - **Announcements** — Official project news, development updates, releases, milestones, and important notices.
+  - **General Discussion** — General conversation about Athia, its philosophy, community, and topics that do not fit elsewhere.
+  - **Questions & Help** — Questions about the project, Rust, architecture, development setup, and getting involved; answers are enabled.
+- **Technical Development**
+  - **Architecture & Design** — Microkernel design, memory management, scheduling, IPC, security, hardware abstraction, and architectural decisions.
+  - **Development & Contributions** — Development discussions, contribution opportunities, Rust implementation ideas, and collaboration.
 
 ### Community Channels
 
-Community communication channels have not yet been established. When they are configured, this document will be updated with:
-
-- Forum or discussion board
-- Chat channel (e.g., Matrix, Discord)
-- Mailing list
+GitHub Discussions is the project's public community forum. No separate chat channel or mailing list is currently listed.
 
 ### Contributing
 

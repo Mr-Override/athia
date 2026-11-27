@@ -22,7 +22,7 @@ Athia exists to create an operating system that prioritizes user sovereignty, se
 
 ### Why Rust?
 
-Rust provides memory safety without sacrificing performance. Its ownership model prevents common bugs like buffer overflows and use-after-free. Its concurrency model prevents data races. These properties are essential for a secure operating system.
+Rust provides strong memory-safety and concurrency guarantees for safe code. Ownership and borrowing prevent use-after-free in safe Rust, and the type system prevents data races when its guarantees are upheld. These guarantees do not cover all `unsafe` code or foreign-function interfaces (FFI), which require careful review.
 
 ### Why a microkernel?
 

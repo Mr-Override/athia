@@ -8,6 +8,7 @@ An independent, open-source operating system built from the ground up in Rust.
 [![GitHub issues](https://img.shields.io/github/issues/Mr-Override/athia?style=flat-square)](https://github.com/Mr-Override/athia/issues)
 [![GitHub stars](https://img.shields.io/github/stars/Mr-Override/athia?style=flat-square)](https://github.com/Mr-Override/athia/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/Mr-Override/athia?style=flat-square)](https://github.com/Mr-Override/athia/network)
+[![GitHub Discussions total](https://img.shields.io/github/discussions/Mr-Override/athia?label=Discussions%20total&logo=github&style=flat-square)](https://github.com/Mr-Override/athia/discussions)
 [![Website](https://img.shields.io/badge/website-live-blue?style=flat-square)](https://mr-override.github.io/athia/)
 
 **⚠️ Early-stage project — Athia is not ready for daily use. This repository contains architectural documentation and project scaffolding. No functional operating system code has been implemented yet.**
@@ -124,9 +125,11 @@ The Athia project website is available at **<https://mr-override.github.io/athia
 
 The website source is the Astro project in `website/`. The `docs/` directory contains the authored project documentation under `docs/documentation/` and is also the build output directory served by GitHub Pages. To work on the website, see [website/README.md](website/README.md); the production build writes the generated site to `docs/`.
 
-## Getting in Touch
+## Community
 
-See [SUPPORT.md](SUPPORT.md) for information on communication channels and community resources.
+Join the conversation, ask questions, share ideas, and help shape the future of Athia!
+
+Explore **Questions & Help**, **Ideas & Proposals**, **Architecture & Design**, and **Development & Contributions** in [GitHub Discussions](https://github.com/Mr-Override/athia/discussions). See [SUPPORT.md](SUPPORT.md) for the full category guide, issue tracker, and other ways to get help.
 
 ## Security
 
