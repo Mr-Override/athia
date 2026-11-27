@@ -1,0 +1,73 @@
+---
+interface Props {
+  showDescription?: boolean;
+}
+
+const { showDescription } = Astro.props;
+
+const layers = [
+  {
+    label: 'Applications & Desktop',
+    description: 'Athia Shell, Traffic Control, Athia Studio, and user applications',
+    accent: 'accent-blue',
+    iconPath: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+  },
+  {
+    label: 'System Services',
+    description: 'Filesystem, networking, device management, and graphics — all isolated user-space processes',
+    accent: 'accent-purple',
+    iconPath: 'M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z',
+  },
+  {
+    label: 'Athia Core (Microkernel)',
+    description: 'Memory management, scheduling, IPC, and hardware abstraction',
+    accent: 'accent-accent',
+    iconPath: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+  },
+  {
+    label: 'Hardware',
+    description: 'x86_64 processors and peripherals',
+    accent: 'accent-green',
+    iconPath: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
+  },
+];
+
+const accentColors: Record<string, { bg: string; border: string; text: string; glow: string; iconBg: string }> = {
+  'accent-blue': { bg: 'bg-accent-2/10', border: 'border-accent-2/30', text: 'text-accent-2', glow: 'shadow-[0_0_40px_rgba(34,211,238,0.25)]', iconBg: 'bg-accent-2/20' },
+  'accent-purple': { bg: 'bg-accent-3/10', border: 'border-accent-3/30', text: 'text-accent-3', glow: 'shadow-[0_0_40px_rgba(192,132,252,0.25)]', iconBg: 'bg-accent-3/20' },
+  'accent-accent': { bg: 'bg-accent/10', border: 'border-accent/30', text: 'text-accent', glow: 'shadow-[0_0_40px_rgba(99,102,241,0.25)]', iconBg: 'bg-accent/20' },
+  'accent-green': { bg: 'bg-success/10', border: 'border-success/30', text: 'text-success', glow: 'shadow-[0_0_40px_rgba(74,222,128,0.25)]', iconBg: 'bg-success/20' },
+};
+---
+
+<div class="space-y-0">
+  {layers.map((layer, index) => {
+    const colors = accentColors[layer.accent];
+    return (
+      <>
+        <div
+          class={`relative rounded-2xl border ${colors.border} ${colors.bg} p-6 transition-all duration-400 hover:${colors.glow} hover:-translate-y-1 hover:border-transparent`}
+        >
+          <div class="flex items-center gap-5">
+            <div class={`w-12 h-12 flex items-center justify-center rounded-xl ${colors.iconBg} ${colors.text} shadow-[0_0_25px_rgba(99,102,241,0.2)]`}>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d={layer.iconPath} />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-base font-bold text-text tracking-tight">{layer.label}</h3>
+              {showDescription && (
+                <p class="text-sm text-text-secondary mt-1">{layer.description}</p>
+              )}
+            </div>
+          </div>
+        </div>
+        {index < layers.length - 1 && (
+          <div class="flex justify-center py-2">
+            <div class="glow-line w-0.5 h-6 bg-gradient-to-b from-accent/40 to-accent-2/40 rounded-full"></div>
+          </div>
+        )}
+      </>
+    );
+  })}
+</div>

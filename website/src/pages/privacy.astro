@@ -1,0 +1,80 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<Layout
+  title="Privacy"
+  description="Privacy policy for the Athia project website. We respect your privacy and do not collect personal data."
+>
+
+  <!-- Hero -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center pt-8">
+      <h1 class="text-4xl sm:text-5xl font-bold"><span class="gradient-text">Privacy Policy</span></h1>
+      <p class="mt-6 text-xl text-text-secondary leading-relaxed">
+        Your privacy matters to us. This page explains how we handle your data.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Policy Content -->
+  <Section>
+    <div class="max-w-3xl mx-auto prose prose-invert">
+      <p class="text-text-muted text-sm mb-8">
+        Last updated: {currentYear}
+      </p>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-4"><span class="gradient-text">Data Collection</span></h2>
+        <p class="text-text-secondary leading-relaxed">
+          The Athia project website uses Microsoft Clarity, a free behavioral analytics tool, to understand how visitors interact with our site. Clarity collects anonymous usage data including session recordings, heatmaps, and engagement metrics. This data is used solely to improve the website experience and is not linked to personal identities.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-4"><span class="gradient-text">Microsoft Clarity</span></h2>
+        <p class="text-text-secondary leading-relaxed">
+          Microsoft Clarity is used to analyze user behavior on this website. It collects anonymous data such as mouse movements, clicks, scrolls, and navigation patterns. Clarity does not collect personally identifiable information, and all sensitive content is automatically masked in session recordings. Clarity is governed by the <a href="https://clarity.microsoft.com/privacy" class="text-accent underline-animate" target="_blank" rel="noopener noreferrer">Microsoft Clarity Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-4"><span class="gradient-text">Third-Party Services</span></h2>
+        <p class="text-text-secondary leading-relaxed">
+          This website uses Microsoft Clarity for analytics. Links to external sites (such as GitHub) are subject to their own privacy policies.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-4"><span class="gradient-text">Log Files</span></h2>
+        <p class="text-text-secondary leading-relaxed">
+          The website is hosted on GitHub Pages, which may maintain standard server log files. These logs are not accessed or analyzed by the Athia project team.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-4"><span class="gradient-text">GitHub Integration</span></h2>
+        <p class="text-text-secondary leading-relaxed">
+          This website links to the Athia GitHub repository. When you click these links, you leave the Athia website and enter GitHub's domain. GitHub's privacy policy governs data collection on their platform.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-4"><span class="gradient-text">Contact</span></h2>
+        <p class="text-text-secondary leading-relaxed">
+          If you have questions about this privacy policy, you can reach us through the <a href="https://github.com/Mr-Override/athia/issues" class="text-accent underline-animate" target="_blank" rel="noopener noreferrer">Athia GitHub repository</a>.
+        </p>
+      </section>
+
+      <div class="card p-6 mt-8">
+        <p class="text-text-secondary leading-relaxed">
+          <strong class="text-text">In short:</strong> We use Microsoft Clarity to collect anonymous usage data so we can improve the site. We don't collect personally identifiable information, and we don't sell your data.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+</Layout>

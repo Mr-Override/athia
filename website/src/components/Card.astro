@@ -1,0 +1,24 @@
+---
+interface Props {
+  icon?: string;
+  title: string;
+  description: string;
+}
+
+const { icon, title, description } = Astro.props;
+---
+
+<div class="card p-7 flex flex-col h-full">
+  <!-- Shimmer sweep line -->
+  <div class="shimmer-line"></div>
+  
+  {icon && (
+    <div class="icon-rotate w-14 h-14 flex items-center justify-center rounded-2xl bg-gradient-to-br from-accent/20 to-accent-3/20 text-accent mb-5 shadow-[0_0_30px_rgba(99,102,241,0.25)]">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d={icon} />
+      </svg>
+    </div>
+  )}
+  <h3 class="text-xl font-bold text-text mb-2.5 tracking-tight">{title}</h3>
+  <p class="text-text-secondary text-sm leading-relaxed flex-1">{description}</p>
+</div>

@@ -32,3 +32,6 @@ rustc-ice-*.txt
 .idea
 .ds_store
 .DS_Store
+
+# web
+node_modules/

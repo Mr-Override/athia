@@ -1,0 +1,56 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = [
+  { label: 'Repository', href: 'https://github.com/Mr-Override/athia' },
+  { label: 'Documentation', href: 'https://github.com/Mr-Override/athia/tree/main/docs/documentation' },
+  { label: 'Contribute', href: '/contributing' },
+  { label: 'About', href: '/about' },
+  { label: 'Privacy', href: '/privacy' },
+];
+---
+
+<footer class="mt-28 border-t border-border/50">
+  <div class="max-w-6xl mx-auto px-6 py-14">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-10">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <svg class="w-7 h-7 drop-shadow-[0_0_12px_rgba(99,102,241,0.6)]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="athia-footer-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="50%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#c084fc"/>
+              </linearGradient>
+              <linearGradient id="athia-footer-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z" fill="none" stroke="url(#athia-footer-grad)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M32 16 L44 42 L40 42 L37 35 L27 35 L24 42 L20 42 Z" fill="url(#athia-footer-grad)"/>
+            <rect x="27" y="35" width="10" height="2.5" rx="1" fill="url(#athia-footer-inner)"/>
+            <circle cx="32" cy="26" r="2.5" fill="url(#athia-footer-inner)"/>
+          </svg>
+          <span class="text-base font-bold text-text tracking-tight">ATHIA</span>
+        </div>
+        <p class="text-sm text-text-muted italic">"Your machine. Your rules."</p>
+        <p class="text-xs text-text-muted mt-3">
+          &copy; {currentYear} Athia contributors. Licensed under <a href="https://opensource.org/licenses/GPL-3.0" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-accent transition-colors underline-animate">GPL-3.0-or-later</a>.
+        </p>
+      </div>
+      <nav class="flex flex-wrap gap-x-8 gap-y-3">
+        {footerLinks.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm text-text-secondary hover:text-accent transition-colors font-medium underline-animate"
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

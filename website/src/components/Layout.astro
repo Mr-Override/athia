@@ -1,0 +1,130 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Clarity from './Clarity.jsx';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+
+const siteTitle = 'Athia';
+const siteDescription = 'An independent, open-source operating system built from the ground up in Rust. Designed around freedom, security, transparency and complete user control.';
+const siteUrl = 'https://mr-override.github.io/athia';
+
+// Compute relative path to sitemap.xml based on current page depth
+const sitemapPath = Astro.url.pathname.split('/').filter(Boolean).length ? '../'.repeat(Astro.url.pathname.split('/').filter(Boolean).length) + 'sitemap.xml' : './sitemap.xml';
+
+const pageTitle = title === siteTitle ? title : `${title} — ${siteTitle}`;
+const pageDescription = description || siteDescription;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={pageDescription} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="author" content="Athia contributors" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content="Athia" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={siteUrl} />
+    <link rel="sitemap" type="application/xml" href={sitemapPath} />
+
+    <title>{pageTitle}</title>
+
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Athia",
+        "url": "{siteUrl}",
+        "description": "An independent, open-source operating system built from the ground up in Rust.",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Athia contributors"
+        }
+      }
+    </script>
+
+    <!-- Structured Data: SoftwareApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Athia",
+        "description": "An independent, open-source operating system built from the ground up in Rust, designed around freedom, security, transparency and complete user control.",
+        "url": "{siteUrl}",
+        "softwareType": "Operating System",
+        "programmingLanguage": "Rust",
+        "applicationCategory": "SystemApplication",
+        "operatingSystem": "Athia",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isAccessibleForFree": true,
+        "license": "GPL-3.0-or-later"
+      }
+    </script>
+  </head>
+  <body>
+    <div class="grid-overlay"></div>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    <Clarity client:load />
+
+    <!-- Floating particles -->
+    <div class="particle" style="top: 10%; left: 15%; animation-delay: 0s, 0s;"></div>
+    <div class="particle" style="top: 30%; left: 80%; animation-delay: -5s, -2s;"></div>
+    <div class="particle" style="top: 60%; left: 25%; animation-delay: -10s, -4s;"></div>
+    <div class="particle" style="top: 80%; left: 70%; animation-delay: -15s, -1s;"></div>
+    <div class="particle" style="top: 45%; left: 50%; animation-delay: -8s, -3s;"></div>
+    <div class="particle" style="top: 15%; left: 60%; animation-delay: -12s, -5s;"></div>
+    <div class="particle" style="top: 70%; left: 40%; animation-delay: -3s, -1.5s;"></div>
+    <div class="particle" style="top: 50%; left: 90%; animation-delay: -7s, -2.5s;"></div>
+
+    <!-- Scroll-triggered reveal observer -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        );
+
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>

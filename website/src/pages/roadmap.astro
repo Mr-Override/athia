@@ -1,0 +1,410 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import RoadmapPhase from '../components/RoadmapPhase.astro';
+
+const phases = [
+  {
+    phase: 'Phase 1',
+    title: 'Genesis — Bootable Kernel Foundation',
+    goal: 'A minimal kernel that can boot on x86_64 hardware and establish the foundation for all subsequent development.',
+    milestones: [
+      {
+        title: 'M1.1: Kernel skeleton',
+        items: [
+          'Define kernel entry point and boot sequence',
+          'Implement basic GDT/IDT setup',
+          'Establish kernel memory layout',
+          'Measurable: Kernel binary loads and reaches a known-good state in QEMU',
+        ],
+      },
+      {
+        title: 'M1.2: Memory management foundation',
+        items: [
+          'Implement physical memory allocator',
+          'Implement virtual memory with page tables',
+          'Establish kernel heap',
+          'Measurable: Kernel can allocate and free memory without corruption',
+        ],
+      },
+      {
+        title: 'M1.3: Basic hardware abstraction',
+        items: [
+          'Implement serial output for debugging',
+          'Implement basic timer interrupt handling',
+          'Establish interrupt descriptor table',
+          'Measurable: Kernel can print to serial console and handle timer interrupts',
+        ],
+      },
+      {
+        title: 'M1.4: Build system',
+        items: [
+          'Establish Cargo workspace structure for kernel crate',
+          'Implement cross-compilation toolchain configuration',
+          'Create kernel binary packaging',
+          'Measurable: cargo build produces a bootable kernel binary',
+        ],
+      },
+    ],
+  },
+  {
+    phase: 'Phase 2',
+    title: 'Core — Kernel Functionality and Isolation',
+    goal: 'A functional microkernel with process isolation, IPC, and scheduling.',
+    milestones: [
+      {
+        title: 'M2.1: Process management',
+        items: [
+          'Implement process creation and termination',
+          'Establish isolated address spaces',
+          'Implement process capability system',
+          'Measurable: Kernel can create multiple isolated processes',
+        ],
+      },
+      {
+        title: 'M2.2: Inter-Process Communication',
+        items: [
+          'Implement message passing between processes',
+          'Establish capability-based IPC routing',
+          'Implement synchronous and asynchronous message patterns',
+          'Measurable: Two processes can exchange messages via IPC',
+        ],
+      },
+      {
+        title: 'M2.3: Scheduler',
+        items: [
+          'Implement priority-based preemptive scheduling',
+          'Support multiple process priorities',
+          'Implement context switching',
+          'Measurable: Multiple processes run concurrently without manual yielding',
+        ],
+      },
+      {
+        title: 'M2.4: Capability-based security',
+        items: [
+          'Implement capability objects and rights',
+          'Establish capability delegation and revocation',
+          'Implement sandbox enforcement',
+          'Measurable: Processes are restricted to their granted capabilities',
+        ],
+      },
+    ],
+  },
+  {
+    phase: 'Phase 3',
+    title: 'Systems — Essential Hardware and System Services',
+    goal: 'Functional system services that provide filesystem, networking, device management, and graphics.',
+    milestones: [
+      {
+        title: 'M3.1: Filesystem service',
+        items: [
+          'Implement basic filesystem service',
+          'Support at least one filesystem format (e.g., ext4 or FAT)',
+          'Provide file read/write operations via IPC',
+          'Measurable: A user-space process can read and write files',
+        ],
+      },
+      {
+        title: 'M3.2: Device service',
+        items: [
+          'Implement device enumeration',
+          'Support keyboard and mouse input',
+          'Support basic display output',
+          'Measurable: Keyboard input is delivered to user-space processes',
+        ],
+      },
+      {
+        title: 'M3.3: Networking service',
+        items: [
+          'Implement network interface management',
+          'Support basic TCP/IP stack',
+          'Provide network access via IPC',
+          'Measurable: A user-space process can send and receive network packets',
+        ],
+      },
+      {
+        title: 'M3.4: Graphics service',
+        items: [
+          'Implement basic framebuffer output',
+          'Support hardware-accelerated rendering where available',
+          'Establish display protocol foundation',
+          'Measurable: Graphics output is rendered to the display',
+        ],
+      },
+    ],
+  },
+  {
+    phase: 'Phase 4',
+    title: 'Desktop — Graphical Environment',
+    goal: 'A usable graphical desktop environment with window management, theming, and user interaction.',
+    milestones: [
+      {
+        title: 'M4.1: Window manager',
+        items: [
+          'Implement window creation, resizing, and movement',
+          'Support window stacking and focus management',
+          'Implement basic window decorations',
+          'Measurable: Multiple application windows can be managed simultaneously',
+        ],
+      },
+      {
+        title: 'M4.2: Athia Shell',
+        items: [
+          'Implement desktop panel (dock or taskbar)',
+          'Implement application launcher',
+          'Implement system tray',
+          'Measurable: User can launch applications and manage windows via the shell',
+        ],
+      },
+      {
+        title: 'M4.3: Appearance Engine',
+        items: [
+          'Implement theme system with design tokens',
+          'Support the four official theme families (Midnight, Daylight, Monochrome, Aurora)',
+          'Implement customization framework',
+          'Measurable: User can switch between themes and see visual changes',
+        ],
+      },
+      {
+        title: 'M4.4: Traffic Control',
+        items: [
+          'Implement application search',
+          'Implement file search',
+          'Implement system settings access',
+          'Measurable: User can search for and launch applications via Traffic Control',
+        ],
+      },
+      {
+        title: 'M4.5: System settings',
+        items: [
+          'Implement display settings',
+          'Implement network settings',
+          'Implement appearance settings',
+          'Measurable: User can configure system settings through the GUI',
+        ],
+      },
+    ],
+  },
+  {
+    phase: 'Phase 5',
+    title: 'Ecosystem — Package Management, Applications, and Developer Tools',
+    goal: 'A functional ecosystem that supports application distribution, development, and community contributions.',
+    milestones: [
+      {
+        title: 'M5.1: Athia Packages',
+        items: [
+          'Implement package format and metadata',
+          'Implement package repository infrastructure',
+          'Implement package installation and update',
+          'Measurable: User can install and update packages from a repository',
+        ],
+      },
+      {
+        title: 'M5.2: Athia SDK',
+        items: [
+          'Implement application API framework',
+          'Provide UI toolkit',
+          'Provide documentation and examples',
+          'Measurable: A developer can build and run a simple application using the SDK',
+        ],
+      },
+      {
+        title: 'M5.3: Athia Studio',
+        items: [
+          'Implement code editor with syntax highlighting',
+          'Implement build integration',
+          'Implement debugging support',
+          'Measurable: A developer can write, build, and debug an application in Athia Studio',
+        ],
+      },
+      {
+        title: 'M5.4: Extension system',
+        items: [
+          'Implement Athia Extension Host',
+          'Implement sandbox-first extension model',
+          'Support WebAssembly/WASI extensions',
+          'Measurable: Extensions can be installed and run in a sandboxed environment',
+        ],
+      },
+      {
+        title: 'M5.5: Core applications',
+        items: [
+          'Implement file manager',
+          'Implement text editor',
+          'Implement web browser',
+          'Measurable: Core applications are available and functional',
+        ],
+      },
+    ],
+  },
+  {
+    phase: 'Phase 6',
+    title: 'Stable — Daily-Driver Quality',
+    goal: 'An operating system that is stable, secure, and usable as a primary operating system.',
+    milestones: [
+      {
+        title: 'M6.1: Stability',
+        items: [
+          'Achieve system uptime targets',
+          'Implement crash recovery and diagnostics',
+          'Establish continuous integration and testing',
+          'Measurable: System passes extended stability testing without crashes',
+        ],
+      },
+      {
+        title: 'M6.2: Security hardening',
+        items: [
+          'Complete security audit',
+          'Implement Athia Sentinel security management',
+          'Establish responsible disclosure process',
+          'Measurable: System passes independent security review',
+        ],
+      },
+      {
+        title: 'M6.3: Hardware support',
+        items: [
+          'Support common hardware configurations',
+          'Implement driver framework',
+          'Establish hardware compatibility testing',
+          'Measurable: System boots and operates on a defined set of hardware configurations',
+        ],
+      },
+      {
+        title: 'M6.4: Documentation',
+        items: [
+          'Complete user documentation',
+          'Complete developer documentation',
+          'Establish documentation contribution process',
+          'Measurable: Documentation covers all user-facing features and developer APIs',
+        ],
+      },
+      {
+        title: 'M6.5: Community readiness',
+        items: [
+          'Establish governance structure',
+          'Establish release process',
+          'Establish community support channels',
+          'Measurable: Community can independently contribute, review, and release updates',
+        ],
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Roadmap"
+  description="Athia's development roadmap — six phases from bootable kernel foundation to a stable, daily-driver-quality operating system. All milestones are planned and not yet completed."
+>
+
+  <!-- Hero -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center pt-8">
+      <h1 class="text-4xl sm:text-5xl font-bold"><span class="gradient-text">Development Roadmap</span></h1>
+      <p class="mt-6 text-xl text-text-secondary leading-relaxed">
+        Six phases from kernel foundation to a stable, daily-driver-quality operating system.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Status Disclaimer -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-xl border border-warning/30 bg-warning/5 p-6 sm:p-8">
+        <div class="flex items-start gap-8">
+          <svg class="w-5 h-5 text-warning mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <div>
+            <h3 class="text-base font-semibold text-text mb-1.5">Status</h3>
+            <p class="text-sm text-text-secondary leading-relaxed">
+              All milestones below are <strong class="text-text">planned</strong>. No milestones have been completed. This roadmap represents the intended development trajectory and may evolve based on community input and technical discoveries.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Phases -->
+  <Section>
+    <div class="space-y-8">
+      {phases.map((phase) => (
+        <RoadmapPhase
+          phase={phase.phase}
+          title={phase.title}
+          goal={phase.goal}
+          milestones={phase.milestones}
+        />
+      ))}
+    </div>
+  </Section>
+
+  <!-- Timeline -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6"><span class="gradient-text">Timeline</span></h2>
+      <p class="text-sm text-text-secondary leading-relaxed mb-4">
+        No fixed timeline has been established. Development velocity depends on community participation, available resources, and technical complexity. Milestones will be updated as progress is made.
+      </p>
+    </div>
+  </Section>
+
+  <!-- How to Track Progress -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6"><span class="gradient-text">How to Track Progress</span></h2>
+      <p class="text-sm text-text-secondary leading-relaxed mb-4">
+        Progress on each milestone will be tracked in the project's issue tracker. Each milestone corresponds to one or more issues that document the specific tasks required for completion.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Contributing to the Roadmap -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6"><span class="gradient-text">Contributing to the Roadmap</span></h2>
+      <p class="text-sm text-text-secondary leading-relaxed mb-6">
+        The roadmap is a living document. Community members are encouraged to:
+      </p>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3">
+          <span class="text-accent mt-1 flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span class="text-text-secondary">Discuss milestone priorities in the project's governance channels</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-accent mt-1 flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span class="text-text-secondary">Propose additional milestones or modifications</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-accent mt-1 flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span class="text-text-secondary">Volunteer to work on specific milestones</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-accent mt-1 flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span class="text-text-secondary">Provide feedback on milestone definitions and measurability</span>
+        </li>
+      </ul>
+      <p class="text-text-muted text-sm mt-6">
+        See the <a href="https://github.com/Mr-Override/athia/blob/main/GOVERNANCE.md" class="text-accent underline-animate" target="_blank" rel="noopener noreferrer">Governance Policy</a> for information on how roadmap decisions are made.
+      </p>
+    </div>
+  </Section>
+
+</Layout>

@@ -1,0 +1,245 @@
+---
+import Layout from '../components/Layout.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+
+const contributionTypes = [
+  {
+    icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+    title: 'Bug Reports',
+    description: 'Found something broken? Open a detailed issue describing what you expected, what happened, and how to reproduce it.',
+  },
+  {
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    title: 'Feature Requests',
+    description: 'Have an idea? Open an issue describing the problem you want to solve and why it matters.',
+  },
+  {
+    icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z',
+    title: 'Documentation',
+    description: 'Improve existing docs, fix typos, add examples, or write new documentation for underserved areas.',
+  },
+  {
+    icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01',
+    title: 'Design',
+    description: 'Contribute visual designs, UX improvements, or design system updates for the desktop environment.',
+  },
+  {
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+    title: 'Architecture',
+    description: 'Participate in architectural discussions, review ADRs, and help shape the technical direction.',
+  },
+  {
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+    title: 'Code',
+    description: 'Write Rust code for the kernel, system services, desktop environment, or developer tools.',
+  },
+];
+
+const prSteps = [
+  {
+    step: '1',
+    title: 'Fork the Repository',
+    description: 'Fork the Athia repository on GitHub and clone your fork locally. Keep your fork updated with the upstream repository.',
+  },
+  {
+    step: '2',
+    title: 'Create a Branch',
+    description: 'Create a descriptive branch name for your changes. Keep changes focused — one feature or fix per branch.',
+  },
+  {
+    step: '3',
+    title: 'Make Your Changes',
+    description: 'Follow the project conventions and guidelines. Write clear commit messages and ensure your changes are well-tested.',
+  },
+  {
+    step: '4',
+    title: 'Submit a Pull Request',
+    description: 'Push your branch and open a pull request. Describe what you changed and why. A maintainer will review and provide feedback.',
+  },
+];
+---
+
+<Layout
+  title="Contributing"
+  description="Learn how to contribute to the Athia project — pull request workflow, contribution types, documentation guidelines, and getting started."
+>
+
+  <!-- Hero -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center pt-8">
+      <h1 class="text-4xl sm:text-5xl font-bold"><span class="gradient-text">Contributing</span></h1>
+      <p class="mt-6 text-xl text-text-secondary leading-relaxed">
+        Welcome! We're glad you want to contribute. Here's how to get started.
+      </p>
+    </div>
+  </Section>
+
+  <!-- PR Workflow -->
+  <Section>
+    <div class="max-w-3xl mx-auto mb-12">
+      <h2 class="text-2xl font-bold mb-6"><span class="gradient-text">Pull Request Workflow</span></h2>
+      <p class="text-text-secondary leading-relaxed mb-8">
+        All contributions to Athia are made through pull requests. Follow these steps to submit your changes:
+      </p>
+    </div>
+    <div class="space-y-6">
+      {prSteps.map((pr) => (
+        <div class="card p-6">
+          <div class="flex items-start gap-8">
+            <span class="flex-shrink-0 w-10 h-10 bg-accent-muted text-accent rounded-lg flex items-center justify-center font-bold">{pr.step}</span>
+            <div>
+              <h3 class="text-base font-semibold text-text mb-1.5">{pr.title}</h3>
+              <p class="text-text-secondary">{pr.description}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Contribution Types -->
+  <Section>
+    <div class="text-center mb-12">
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight"><span class="gradient-text">Types of Contributions</span></h2>
+      <p class="mt-5 text-base text-text-secondary max-w-xl mx-auto">
+        There are many ways to contribute. Find the one that fits your skills and interests.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {contributionTypes.map((c) => (
+        <Card icon={c.icon} title={c.title} description={c.description} />
+      ))}
+    </div>
+  </Section>
+
+  <!-- Documentation Guidelines -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6"><span class="gradient-text">Documentation Guidelines</span></h2>
+      <div class="space-y-6">
+        <div class="card p-6">
+          <h3 class="text-base font-semibold text-text mb-3">Writing Style</h3>
+          <ul class="space-y-2 text-text-secondary">
+            <li>• Use clear, concise language</li>
+            <li>• Write in the present tense</li>
+            <li>• Use active voice whenever possible</li>
+            <li>• Define technical terms on first use</li>
+            <li>• Include examples where helpful</li>
+          </ul>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-base font-semibold text-text mb-3">Structure</h3>
+          <ul class="space-y-2 text-text-secondary">
+            <li>• Start with a brief overview</li>
+            <li>• Use headings to organize content logically</li>
+            <li>• Keep paragraphs short and focused</li>
+            <li>• Use lists for steps, requirements, and options</li>
+            <li>• Link to related documentation</li>
+          </ul>
+        </div>
+        <div class="card p-6">
+          <h3 class="text-base font-semibold text-text mb-3">Architecture Decision Records</h3>
+          <p class="text-text-secondary">
+            ADRs document significant architectural decisions. Each ADR includes the context, decision, and consequences. They are stored in <code class="text-accent bg-accent-muted px-1.5 py-0.5 rounded text-xs">docs/decisions/</code> and follow a consistent format.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Getting Started -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-6"><span class="gradient-text">Getting Started</span></h2>
+      <div class="prose prose-invert max-w-none">
+        <p class="text-text-secondary leading-relaxed mb-4">
+          New to the project? Here's the best way to get oriented:
+        </p>
+        <ol class="space-y-3 text-text-secondary">
+          <li>
+            <strong class="text-text">Read the README</strong> — Understand what Athia is and what it aims to achieve.
+          </li>
+          <li>
+            <strong class="text-text">Review the Manifesto</strong> — Learn the principles that guide the project.
+          </li>
+          <li>
+            <strong class="text-text">Study the Architecture</strong> — Understand how the system is designed to work.
+          </li>
+          <li>
+            <strong class="text-text">Check the Roadmap</strong> — See what's planned and where help is needed.
+          </li>
+          <li>
+            <strong class="text-text">Browse Open Issues</strong> — Find something to work on. Look for <code class="text-accent bg-accent-muted px-1.5 py-0.5 rounded text-xs">good first issue</code> labels.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Code of Conduct -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <div class="card p-6 sm:p-8">
+        <div class="flex items-start gap-8">
+          <svg class="w-5 h-5 text-accent mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <div>
+            <h3 class="text-base font-semibold text-text mb-1.5">Code of Conduct</h3>
+            <p class="text-text-secondary leading-relaxed">
+              By participating in this project, you agree to abide by the <a href="https://github.com/Mr-Override/athia/blob/main/CODE_OF_CONDUCT.md" class="text-accent underline-animate" target="_blank" rel="noopener noreferrer">Code of Conduct</a>. We expect all contributors to maintain a respectful and inclusive environment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="card rounded-2xl p-8 sm:p-12 text-center">
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight"><span class="gradient-text">Ready to Contribute?</span></h2>
+      <p class="mt-5 text-base text-text-secondary max-w-xl mx-auto">
+        Every contribution, no matter how small, helps build Athia.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-8">
+        <a
+          href="https://github.com/Mr-Override/athia"
+          class="group relative inline-flex items-center justify-center px-8 py-3 bg-accent text-white font-semibold rounded-xl hover:bg-accent-hover transition-all duration-300 text-sm shadow-lg shadow-accent/25 hover:shadow-accent/40 hover:-translate-y-0.5"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View on GitHub
+        </a>
+        <a
+          href="https://github.com/Mr-Override/athia/issues"
+          class="inline-flex items-center justify-center px-6 py-2.5 border border-border text-text font-medium rounded-lg hover:border-border-hover hover:bg-surface transition-colors text-sm"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Browse Issues
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Contributors -->
+  <Section>
+    <div class="max-w-2xl mx-auto text-center reveal-on-scroll">
+      <p class="text-text-muted text-sm mb-4 uppercase tracking-wider">Join these contributors</p>
+      <div class="inline-block rounded-2xl border border-border/50 bg-surface/30 p-3">
+        <img
+          src="https://contrib.rocks/image?repo=Mr-Override/athia"
+          alt="Athia Contributors"
+          class="rounded-xl"
+          loading="lazy"
+        />
+      </div>
+      <p class="mt-5 text-text-secondary text-sm">
+        Your contribution could be next. <a href="https://github.com/Mr-Override/athia" class="text-accent underline-animate font-medium" target="_blank" rel="noopener noreferrer">Get started on GitHub</a>.
+      </p>
+    </div>
+  </Section>
+
+</Layout>

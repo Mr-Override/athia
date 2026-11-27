@@ -1,0 +1,198 @@
+---
+import Layout from '../components/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+
+const philosophies = [
+  {
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    title: 'User Sovereignty',
+    description: 'You own your computer. No corporation, no cloud — you.',
+  },
+  {
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    title: 'Security First',
+    description: 'Built in from the ground up, not bolted on later.',
+  },
+  {
+    icon: 'M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z',
+    title: 'Open Source',
+    description: 'Everything transparent. Everything discussable.',
+  },
+  {
+    icon: 'M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.23-3.905 14.136 0M1.394 9.393c5.857-5.858 15.355-5.858 21.213 0',
+    title: 'Offline First',
+    description: 'Fully functional without an internet connection.',
+  },
+  {
+    icon: 'M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z',
+    title: 'Transparency',
+    description: 'Every line of code visible and open to review.',
+  },
+  {
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+    title: 'Community Ownership',
+    description: 'Built collaboratively, governed transparently.',
+  },
+];
+
+const features = [
+  {
+    icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z',
+    title: 'Athia Core',
+    description: 'Microkernel: memory, scheduling, IPC, hardware abstraction.',
+  },
+  {
+    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+    title: 'Athia Desktop',
+    description: 'Modern desktop with dock, taskbar, and subtle animations.',
+  },
+  {
+    icon: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4',
+    title: 'Traffic Control',
+    description: 'Universal command center for search, settings, and automation.',
+  },
+  {
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+    title: 'Athia Studio',
+    description: 'IDE for building Athia applications.',
+  },
+  {
+    icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01',
+    title: 'Appearance Engine',
+    description: 'Theming with design tokens and four official theme families.',
+  },
+  {
+    icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+    title: 'Athia Packages',
+    description: 'Package management for distributing and updating software.',
+  },
+  {
+    icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+    title: 'Athia Sentinel',
+    description: 'Security monitoring and threat detection.',
+  },
+  {
+    icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+    title: 'User-Controlled Updates',
+    description: 'You decide when — and whether — to apply updates.',
+  },
+];
+---
+
+<Layout title="Athia" description="An independent, open-source operating system built from the ground up in Rust. Designed around freedom, security, transparency and complete user control.">
+
+  <Hero
+    badge="An Independent Operating System"
+    headline='<span class="gradient-text">Your machine.</span><br>Your rules.'
+    subtitle="An independent, open-source operating system built from the ground up in Rust. Designed around freedom, security, transparency and complete user control."
+    ctaPrimaryText="Explore the project"
+    ctaPrimaryHref="/about"
+    ctaSecondaryText="Join the community"
+    ctaSecondaryHref="/community"
+    statusText="Currently in early development — not yet ready for everyday use."
+  />
+
+  <!-- Philosophy -->
+  <Section>
+    <div class="text-center mb-16 reveal-on-scroll">
+      <h2 class="text-5xl sm:text-6xl font-extrabold tracking-tight"><span class="gradient-text">Our Philosophy</span></h2>
+      <p class="mt-6 text-lg text-text-secondary max-w-xl mx-auto">
+        Athia is built around nine founding principles that put users first.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      {philosophies.map((p, i) => (
+        <div class={`reveal-on-scroll reveal-delay-${(i % 6) + 1} h-full`}>
+          <Card icon={p.icon} title={p.title} description={p.description} />
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Architecture -->
+  <Section>
+    <div class="text-center mb-16 reveal-on-scroll">
+      <h2 class="text-5xl sm:text-6xl font-extrabold tracking-tight"><span class="gradient-text">Independent Architecture</span></h2>
+      <p class="mt-6 text-lg text-text-secondary max-w-xl mx-auto">
+        Athia has its own microkernel. It is not based on Linux or any existing operating system.
+      </p>
+    </div>
+    <div class="max-w-2xl mx-auto reveal-on-scroll">
+      <ArchitectureDiagram />
+    </div>
+    <p class="text-center text-text-muted text-xs mt-12 reveal-on-scroll">
+      Architecture is proposed and not yet implemented.
+    </p>
+  </Section>
+
+  <!-- Features -->
+  <Section>
+    <div class="text-center mb-16 reveal-on-scroll">
+      <h2 class="text-5xl sm:text-6xl font-extrabold tracking-tight"><span class="gradient-text">Planned Features</span></h2>
+      <p class="mt-6 text-lg text-text-secondary max-w-xl mx-auto">
+        Athia is designed to be a complete, polished operating system.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      {features.map((f, i) => (
+        <div class={`reveal-on-scroll reveal-delay-${(i % 6) + 1} h-full`}>
+          <Card icon={f.icon} title={f.title} description={f.description} />
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Community CTA -->
+  <Section>
+    <div class="card rounded-3xl p-12 sm:p-16 text-center relative overflow-hidden reveal-on-scroll">
+      <div class="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-accent-2/10 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-accent-3/5 to-transparent pointer-events-none"></div>
+      <div class="relative z-10">
+        <!-- Contributors badge integrated into CTA -->
+        <div class="mb-10">
+          <p class="text-text-muted text-xs mb-4 uppercase tracking-widest">Powered by our contributors</p>
+          <div class="inline-block rounded-2xl border border-border/30 bg-background/40 backdrop-blur-sm p-3">
+            <img
+              src="https://contrib.rocks/image?repo=Mr-Override/athia"
+              alt="Athia Contributors"
+              class="rounded-xl"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <h2 class="text-5xl sm:text-6xl font-extrabold tracking-tight"><span class="gradient-text">Join the Community</span></h2>
+        <p class="mt-6 text-lg text-text-secondary max-w-xl mx-auto">
+          Building an OS is one of the most ambitious projects in software. We need engineers, designers, writers, testers, and organizers.
+        </p>
+        <p class="mt-6 text-accent text-base font-bold">
+          Come build something extraordinary with us.
+        </p>
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-6">
+          <a
+            href="/contributing"
+            class="magnetic-btn group relative inline-flex items-center justify-center px-10 py-4 bg-gradient-to-r from-accent via-accent to-accent-3 text-white font-bold rounded-xl text-sm shadow-[0_0_40px_rgba(99,102,241,0.35)] hover:shadow-[0_0_60px_rgba(99,102,241,0.55)] hover:-translate-y-1.5"
+          >
+            Start contributing
+            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a
+            href="/community"
+            class="group relative inline-flex items-center justify-center px-10 py-4 border border-border/50 text-text font-bold rounded-xl hover:border-accent/40 hover:bg-accent/5 transition-all duration-300 text-sm hover:-translate-y-1.5 hover:shadow-[0_0_30px_rgba(99,102,241,0.15)]"
+          >
+            Learn more
+            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+</Layout>
