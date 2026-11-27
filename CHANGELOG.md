@@ -16,7 +16,7 @@ All notable changes to this project will be documented in this file.
 - Governance model ([GOVERNANCE.md](GOVERNANCE.md))
 - Detailed architecture, design, and development documentation in [docs/](docs/)
 - Architecture Decision Records in [docs/documentation/decisions/](docs/documentation/decisions/)
-- Static project website in [webpage/](webpage/)
+- Astro-powered project website in [website/](website/)
 - Cargo workspace manifest for future Rust crates
 
 ### Notes

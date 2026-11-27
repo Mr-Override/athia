@@ -48,7 +48,7 @@ Memory capabilities define:
 
 ### Memory Mapping
 
-Processes can map memory regions with specific permissions. The kernel enforces these permissions at the hardware level using memory protection units.
+Processes can map memory regions with specific permissions. On the planned x86_64 target, the kernel relies on the MMU to enforce page-table permissions at the hardware level.
 
 ## Scheduling Architecture
 

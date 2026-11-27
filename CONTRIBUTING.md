@@ -37,6 +37,10 @@ Documentation is one of the most valuable ways to contribute, especially in the 
 - Include examples where helpful
 - Link to related documentation
 
+### Website Contributions
+
+The project website is an Astro application whose source lives in `website/`. Website pages are in `website/src/pages/`, and reusable components and styles are in `website/src/`. Use Node.js `>=22.23.4`; from `website/`, run `npm ci` to install dependencies and `npm run dev` to preview changes locally. Run `npm run build` to generate the site in `docs/`, the GitHub Pages publishing directory. The Astro output configuration is safety-sensitive because it targets `docs/`; do not change `website/astro.config.mjs`.
+
 ## Architecture Discussions
 
 Architecture discussions are critical to ensuring Athia is well-designed. You can participate by:

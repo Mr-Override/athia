@@ -53,12 +53,12 @@ Applications run in sandboxes by default. The sandbox defines the minimum set of
 
 ### Rust Memory Safety
 
-Athia is written primarily in Rust, which provides memory safety guarantees at compile time:
+Rust's type system and compiler provide strong memory-safety guarantees for safe Rust code, but they do not establish that an entire system is free of memory-safety defects. `unsafe` code, foreign-function interfaces (FFI), and incorrect assumptions at component boundaries can undermine these guarantees.
 
-- **No buffer overflows** — Bounds checking prevents out-of-bounds access.
-- **No use-after-free** — Ownership and borrowing prevent dangling pointers.
-- **No data races** — The borrow checker ensures thread-safe concurrent code.
-- **No null pointer dereferences** — `Option` types require explicit null handling.
+- **Bounds checking** — Safe slice and array indexing checks bounds; unsafe operations can bypass those checks.
+- **Use-after-free** — Ownership and borrowing prevent use-after-free in safe Rust code.
+- **Data races** — Safe Rust's type system prevents data races when its guarantees are upheld; unsafe code and FFI require careful review.
+- **Null pointers** — Rust references cannot be null, but raw pointers and pointers received through FFI must be validated before use.
 
 ### Unsafe Code Policy
 

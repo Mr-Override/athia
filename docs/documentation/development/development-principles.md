@@ -57,7 +57,7 @@ Security is a foundational requirement, not an afterthought.
 
 Code must be maintainable over the long term.
 
-- **Documentation** — Code is documented with KDoc comments
+- **Documentation** — Rust code is documented with rustdoc comments
 - **Consistent style** — Code follows consistent style guidelines
 - **Clear naming** — Names are clear and descriptive
 - **Refactoring** — Code is refactored to maintain clarity
@@ -86,7 +86,7 @@ Athia is a community project. Code should be accessible to contributors of all e
 ### Review Process
 
 1. **Self-review** — Contributors review their own code before submitting
-2. **Automated checks** — CI runs automated checks (compile, test, lint)
+2. **Automated checks** — CI should run compilation, tests, and linting when these checks are configured
 3. **Peer review** — At least one maintainer reviews the code
 4. **Feedback** — Reviewers provide constructive feedback
 5. **Iteration** — Contributors address feedback and resubmit

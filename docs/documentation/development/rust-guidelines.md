@@ -10,26 +10,26 @@ Athia is written primarily in Rust. These guidelines define the coding standards
 
 - **Edition** — Use Rust 2024 edition
 - **MSRV** — Minimum Supported Rust Version is documented in `Cargo.toml`
-- **Toolchain** — Use the Rust toolchain specified in `rust-toolchain.toml`
+- **Toolchain** — The project does not currently have a `rust-toolchain.toml`; a pinned toolchain has not been configured
 
 ## Code Style
 
 ### Formatting
 
 - **rustfmt** — All code is formatted with `rustfmt`
-- **Configuration** — Project-specific rustfmt configuration is in `.rustfmt.toml`
-- **CI check** — Formatting is checked in continuous integration
+- **Configuration** — No project-specific `.rustfmt.toml` is currently present
+- **CI check** — A CI formatting check is proposed but is not currently configured
 
 ### Linting
 
 - **Clippy** — All Clippy warnings are addressed
-- **Configuration** — Project-specific Clippy configuration is in `.clippy.toml`
-- **CI check** — Clippy is run in continuous integration
+- **Configuration** — No project-specific `.clippy.toml` is currently present
+- **CI check** — Running Clippy in CI is proposed but is not currently configured
 
 ### Naming
 
 - **snake_case** — Functions, variables, and modules use `snake_case`
-- **PascalCase** — Types, traits, and modules use `PascalCase`
+- **PascalCase** — Types and traits use `PascalCase`
 - **SCREAMING_SNAKE_CASE** — Constants use `SCREAMING_SNAKE_CASE`
 - **Clear names** — Names are clear and descriptive
 
@@ -66,11 +66,11 @@ Athia is written primarily in Rust. These guidelines define the coding standards
 
 ## Documentation
 
-### KDoc Comments
+### Rustdoc Comments
 
-- **Public APIs** — All public functions, types, and modules have KDoc comments
-- **Examples** — KDoc comments include examples where helpful
-- **Safety** — KDoc comments document safety invariants for unsafe code
+- **Public APIs** — Public functions, types, and modules have rustdoc comments
+- **Examples** — Rustdoc comments include examples where helpful
+- **Safety** — Rustdoc comments document safety invariants for unsafe code
 
 ### Module Documentation
 

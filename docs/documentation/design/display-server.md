@@ -63,9 +63,9 @@ ADP is the display protocol used by Athia for communication between the composit
 
 ### Buffer Sharing
 
-ADP supports efficient buffer sharing:
+The buffer-sharing mechanism is an open question in [ADR-003](../decisions/ADR-003-display-protocol.md). The following are design goals or options under consideration, not selected or implemented features:
 
-- **DMA-BUF** — Shared buffer objects for zero-copy transfers
+- **DMA-BUF** — One possible approach to shared buffer objects and low-copy transfers
 - **Capability-based access** — Buffers are accessed through capabilities
 - **Format negotiation** — Clients and compositor negotiate buffer formats
 
@@ -93,10 +93,10 @@ The compositor combines window surfaces into the final display output. It handle
 
 ### Hardware Acceleration
 
-The compositor supports hardware-accelerated compositing:
+Hardware acceleration is a design goal; the graphics API has not been selected (see [ADR-002](../decisions/ADR-002-graphics-architecture.md)). The following are examples of approaches under consideration, not implemented features:
 
-- **GPU rendering** — Compositing performed on the GPU
-- **Vulkan/Metal** — Graphics API for GPU rendering
+- **GPU rendering** — Compositing performed on the GPU where supported
+- **Vulkan or Metal** — Candidate graphics APIs
 - **Fallback** — Software compositing when GPU is unavailable
 
 ## Display Server

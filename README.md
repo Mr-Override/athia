@@ -63,7 +63,7 @@ Athia is in the **pre-development documentation phase**. The repository currentl
 - Project vision and philosophy documents
 - Architectural design documentation
 - Proposed design decisions and rationale
-- A static project website
+- An Astro-powered project website (source in [website/](website/))
 - A Cargo workspace manifest ready for future Rust crates
 
 **No operating system code has been implemented.** All architectural descriptions represent planned or proposed designs, not working implementations.
@@ -97,14 +97,13 @@ athia/
 ├── CHANGELOG.md            # Version history
 ├── SUPPORT.md              # Where to get help
 ├── AUTHORS.md              # Contributor attribution
-└── docs/                   # Documentation + Static project website (GitHub Pages)
-│   ├── architecture/       # Architecture deep-dives
-│   ├── design/             # Design documents and principles
-│   ├── development/        # Development guidelines
-│   ├── decisions/          # Architecture Decision Records
-│   ├── community/          # Community resources
-│   ├── index.html          # Website homepage
-│   └── assets/             # Website CSS, JS, images
+├── docs/                   # Project documentation and GitHub Pages build output
+│   ├── documentation/      # Architecture, design, development, decisions, community
+│   └── index.html          # Generated website homepage
+└── website/                # Astro source for the project website
+    ├── src/                # Pages, components, and styles
+    ├── public/             # Static website assets
+    └── package.json        # Website dependencies and scripts
 ```
 
 ## License
@@ -123,7 +122,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to get involved.
 
 The Athia project website is available at **<https://mr-override.github.io/athia/>**.
 
-The website source is in the `docs/` directory. To view it locally, open `docs/index.html` in a web browser. The site is deployed via GitHub Pages from the `docs/` folder.
+The website source is the Astro project in `website/`. The `docs/` directory contains the authored project documentation under `docs/documentation/` and is also the build output directory served by GitHub Pages. To work on the website, see [website/README.md](website/README.md); the production build writes the generated site to `docs/`.
 
 ## Getting in Touch
 
